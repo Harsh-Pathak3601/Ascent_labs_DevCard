@@ -119,6 +119,8 @@ cp client/.env.example client/.env
 | `CLIENT_URL` | `http://localhost:5173` | Allowed CORS origin |
 | `GITHUB_TOKEN` | *(empty)* | Optional GitHub PAT to raise rate limit from 60 to 5,000 req/hr |
 
+> **Tip:** Add `GITHUB_TOKEN` in `server/.env` (or your environment variables) to increase the GitHub API rate limit from **60 to 5,000 requests/hour**.
+
 **`client/.env`**
 
 | Variable | Default | Description |
@@ -167,14 +169,3 @@ npm run lint        # ESLint checks for server and client
 npm run test        # Run Vitest suites in both server and client
 npm run build       # Build server (tsc) and client (vite build)
 ```
-
----
-
-## Deployment (Vercel)
-
-DevCard is preconfigured to deploy both the React frontend and Express backend as a single **Vercel** project via [vercel.json](file:///c:/Users/patha/OneDrive/Desktop/DevCard/vercel.json) and [api/index.mjs](file:///c:/Users/patha/OneDrive/Desktop/DevCard/api/index.mjs):
-
-1. Push the repository to GitHub.
-2. Import the repository in **Vercel** with the **Root Directory** set to `.` (repository root).
-3. Leave the build and output settings on default—Vercel reads `vercel.json` automatically (`npm run install:all`, `npm run build`, output `client/dist`).
-4. *(Optional)* Add `GITHUB_TOKEN` in **Project Settings → Environment Variables** to raise the GitHub API rate limit from 60 to 5,000 requests/hour.
