@@ -437,19 +437,19 @@ export const ContributionHeatmap: React.FC<ContributionHeatmapProps> = ({
             </div>
 
             <div className="grid grid-cols-3 gap-px border border-concrete bg-concrete md:col-span-5">
-              <div className="flex flex-col justify-between bg-chalk p-3">
+              <div className="flex flex-col justify-between bg-chalk p-2.5 sm:p-3">
                 <span className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-ash">
-                  <Flame className="h-3 w-3 text-signal" /> Streak
+                  <Flame className="h-3 w-3 shrink-0 text-signal" /> Streak
                 </span>
-                <p className="mt-2 font-mono text-lg font-bold text-carbon">{currentStreak}d</p>
+                <p className="mt-2 font-mono text-base font-bold text-carbon sm:text-lg">{currentStreak}d</p>
               </div>
-              <div className="flex flex-col justify-between bg-chalk p-3">
+              <div className="flex flex-col justify-between bg-chalk p-2.5 sm:p-3">
                 <span className="font-mono text-[9px] uppercase tracking-wider text-ash">Best Run</span>
-                <p className="mt-2 font-mono text-lg font-bold text-carbon">{longestStreak}d</p>
+                <p className="mt-2 font-mono text-base font-bold text-carbon sm:text-lg">{longestStreak}d</p>
               </div>
-              <div className="flex flex-col justify-between bg-chalk p-3">
+              <div className="flex flex-col justify-between bg-chalk p-2.5 sm:p-3">
                 <span className="font-mono text-[9px] uppercase tracking-wider text-ash">Peak Day</span>
-                <p className="mt-2 font-mono text-lg font-bold text-signal">{peakDay?.count ?? 0}</p>
+                <p className="mt-2 font-mono text-base font-bold text-signal sm:text-lg">{peakDay?.count ?? 0}</p>
               </div>
             </div>
           </div>

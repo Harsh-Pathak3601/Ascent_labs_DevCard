@@ -66,7 +66,7 @@ export function Hero3DShowcase() {
     <div
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative flex min-h-[340px] items-center justify-center py-4"
+      className="relative flex min-h-[290px] items-center justify-center px-3 py-4 sm:min-h-[340px] sm:px-0"
       style={{ perspective: '1100px' }}
     >
       {/* Subtle 3D floor grid plane */}

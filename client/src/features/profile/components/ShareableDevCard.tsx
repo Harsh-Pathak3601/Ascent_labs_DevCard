@@ -208,14 +208,14 @@ export function ShareableDevCard({ data }: { data: ProfileData }) {
       </div>
 
       {/* Drafting Mat Preview Stage */}
-      <div className="flex justify-center border border-concrete/70 bg-paper/65 p-4 sm:p-8">
+      <div className="flex justify-center overflow-hidden border border-concrete/70 bg-paper/65 p-3 sm:p-8">
         {layout === 'player' ? (
           <div
             ref={cardRef}
             data-testid="shareable-devcard"
             data-layout={layout}
             className={cn(
-              'relative w-full max-w-[350px] p-6 pb-8',
+              'relative w-full max-w-[350px] p-5 pb-8 sm:p-6 sm:pb-8',
               isDark ? 'text-chalk' : 'text-carbon',
             )}
           >
@@ -331,7 +331,7 @@ export function ShareableDevCard({ data }: { data: ProfileData }) {
 
             <div
               className={cn(
-                'mt-4 grid grid-cols-4 gap-px border',
+                'mt-4 grid grid-cols-2 gap-px border sm:grid-cols-4',
                 isDark ? 'border-chalk/15 bg-chalk/15' : 'border-concrete bg-concrete',
               )}
             >
@@ -375,7 +375,7 @@ export function ShareableDevCard({ data }: { data: ProfileData }) {
             )}
           >
             {/* Top Signal Red Specimen Bar */}
-            <div className="flex items-center justify-between border-b border-current/15 px-6 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-current/15 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] sm:px-6">
               <span className="flex items-center gap-2">
                 <span className="inline-block h-2 w-2 bg-signal" />
                 <span>GITHUB · @{data.user.login}</span>
@@ -383,7 +383,7 @@ export function ShareableDevCard({ data }: { data: ProfileData }) {
               <span className="text-signal">DEVCARD · {new Date().getFullYear()}</span>
             </div>
 
-            <div className="grid gap-6 p-6 sm:grid-cols-12">
+            <div className="grid gap-5 p-4 sm:grid-cols-12 sm:gap-6 sm:p-6">
               {/* Left Identity Column */}
               <div className="flex flex-col justify-between gap-4 sm:col-span-5 sm:border-r sm:border-current/15 sm:pr-5">
                 <div>

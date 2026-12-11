@@ -121,12 +121,12 @@ export function PublicProfilePage() {
           {(data) => (
             <div className="space-y-6">
               {/* Identity Header */}
-              <section className="panel flex flex-col justify-between gap-6 p-6 md:flex-row md:items-center">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <section className="panel flex flex-col justify-between gap-5 p-4 sm:p-6 md:flex-row md:items-center">
+                <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center">
                   <Avatar name={data.user.name} src={data.user.avatarUrl} size="xl" />
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h1 className="text-2xl font-bold">{data.user.name}</h1>
+                      <h1 className="break-words text-xl font-bold sm:text-2xl">{data.user.name}</h1>
                       <Badge variant="outline">GitHub Profile</Badge>
                     </div>
                     <a
@@ -154,9 +154,9 @@ export function PublicProfilePage() {
                           href={data.user.website}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-carbon hover:text-signal"
+                          className="inline-flex max-w-[230px] items-center gap-1 truncate text-carbon hover:text-signal sm:max-w-none"
                         >
-                          <Globe className="h-3.5 w-3.5" /> {data.user.website}
+                          <Globe className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">{data.user.website}</span>
                         </a>
                       )}
                       <span className="inline-flex items-center gap-1">
@@ -363,12 +363,12 @@ export function PublicProfilePage() {
                   className="lg:col-span-7"
                   bodyClassName="p-0"
                   actions={
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                       <SearchBar
                         value={repoSearch}
                         onChange={setRepoSearch}
                         placeholder="Filter repos…"
-                        className="w-40 sm:w-48"
+                        className="min-w-[140px] flex-1 sm:w-48 sm:flex-none"
                       />
                       <Select
                         aria-label="Sort repositories"
@@ -379,7 +379,7 @@ export function PublicProfilePage() {
                           { value: 'updated', label: 'Recently updated' },
                           { value: 'forks', label: 'Most forked' },
                         ]}
-                        className="w-36"
+                        className="w-full sm:w-36"
                       />
                     </div>
                   }
@@ -406,7 +406,7 @@ export function PublicProfilePage() {
                                 <p className="mt-1 line-clamp-1 text-xs text-ash">{repo.description}</p>
                               )}
                             </div>
-                            <div className="flex shrink-0 items-center gap-4 font-mono text-2xs text-ash">
+                            <div className="flex shrink-0 flex-wrap items-center gap-3 font-mono text-2xs text-ash sm:gap-4">
                               <LanguageTag language={repo.language} />
                               <span className="inline-flex items-center gap-1">
                                 <Star className="h-3 w-3" /> {formatCompact(repo.stars)}

@@ -55,48 +55,56 @@ export function LandingPage() {
 
       <main>
         {/* Hero — Editorial Search + Animated 3D Specimen */}
-        <section className="tex-grid border-b border-carbon/20 overflow-hidden">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:px-8">
+        <section className="tex-grid overflow-hidden border-b border-carbon/20">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-16 md:py-24 lg:grid-cols-12 lg:gap-12 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="lg:col-span-7"
+              className="min-w-0 lg:col-span-7"
             >
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-signal">
                 GitHub Profile &amp; Card Generator
               </p>
-              <h1 className="mt-4 font-display text-5xl font-bold leading-[1.02] tracking-[-0.04em] text-carbon sm:text-6xl lg:text-7xl">
+              <h1 className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-carbon sm:mt-4 sm:text-6xl lg:text-7xl">
                 Track. Analyze. Showcase.
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-ash sm:text-lg">
-                Enter any GitHub username to inspect their 365-day contribution heatmap, top repositories, language stack,
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-ash sm:mt-5 sm:text-lg">
+                Enter any GitHub username to inspect their contribution heatmap, top repositories, language stack,
                 and export a shareable developer card.
               </p>
 
               {/* Primary Username Input */}
               <form
                 onSubmit={handleSubmit}
-                className="mt-8 flex max-w-xl items-center border border-carbon bg-chalk p-1.5 shadow-hard"
+                className="mt-7 flex max-w-xl flex-col gap-1.5 border border-carbon bg-chalk p-1.5 shadow-hard sm:mt-8 sm:flex-row sm:items-center sm:gap-0"
               >
-                <span className="hidden border-r border-concrete px-3.5 font-mono text-xs text-ash sm:inline">
-                  github.com/
-                </span>
-                <input
-                  type="text"
-                  value={username}
-                  onChange={(event) => setUsername(event.target.value)}
-                  aria-label="Enter GitHub username"
-                  placeholder="Enter GitHub username (e.g. torvalds)"
-                  className="h-11 flex-1 bg-transparent px-3 font-mono text-sm text-carbon placeholder:text-ash/70 focus:outline-none"
-                />
-                <Button type="submit" variant="signal" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <div className="flex flex-1 items-center">
+                  <span className="hidden border-r border-concrete px-3.5 font-mono text-xs text-ash sm:inline">
+                    github.com/
+                  </span>
+                  <input
+                    type="text"
+                    value={username}
+                    onChange={(event) => setUsername(event.target.value)}
+                    aria-label="Enter GitHub username"
+                    placeholder="Enter GitHub username (e.g. torvalds)"
+                    className="h-11 w-full flex-1 bg-transparent px-3 font-mono text-sm text-carbon placeholder:text-ash/70 focus:outline-none"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  variant="signal"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                  rightIcon={<ArrowRight className="h-4 w-4" />}
+                >
                   Generate Card
                 </Button>
               </form>
 
               {/* Quick Sample Profiles */}
-              <div className="mt-7 grid max-w-xl grid-cols-2 gap-2.5 text-left sm:grid-cols-4">
+              <div className="mt-6 grid max-w-xl grid-cols-2 gap-2.5 text-left sm:mt-7 sm:grid-cols-4">
                 {SAMPLE_PROFILES.map((profile) => (
                   <button
                     key={profile.handle}
