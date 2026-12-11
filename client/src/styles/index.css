@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --row-py: 0.875rem;
+  color-scheme: light;
+}
+
+[data-density='compact'] {
+  --row-py: 0.5rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-carbon leading-relaxed;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-[-0.025em];
+  }
+
+  ::selection {
+    @apply bg-signal text-chalk;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e44835;
+    outline-offset: 2px;
+  }
+
+  [data-reduced-motion='true'] * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Mono uppercase micro-label used across the editorial layout */
+  .label {
+    @apply font-mono text-2xs uppercase tracking-label text-ash;
+  }
+
+  .tex-grid {
+    @apply bg-grid bg-grid-size;
+  }
+
+  .tex-grid-dark {
+    @apply bg-grid-dark bg-grid-size;
+  }
+
+  [data-grid='off'] .tex-grid,
+  [data-grid='off'] .tex-grid-dark {
+    background-image: none;
+  }
+
+  .panel {
+    @apply border border-concrete bg-chalk;
+  }
+
+  .dc-cell {
+    padding-top: var(--row-py);
+    padding-bottom: var(--row-py);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #b8b5ac transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
